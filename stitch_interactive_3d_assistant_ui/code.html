@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SELENA — CYBERDECK Personal Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B47C2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5DEFF',
+        'on-primary-container': '#190064',
+        'secondary': '#00658D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C6E7FF',
+        'on-secondary-container': '#001E2D',
+        'tertiary': '#8B446B',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFD8E9',
+        'on-tertiary-container': '#3C0128',
+        'sky-pastel': '#83CFFF',
+        'sky-mist': '#E4F3FF',
+        'pink-pastel': '#FFAFD7',
+        'pink-mist': '#FFECF2',
+        'lavender-pastel': '#C8BFFF',
+        'lavender-mist': '#F4EEFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FDF8FF',
+        'on-background': '#1C192B',
+        'surface': '#FDF8FF',
+        'surface-dim': '#DCD7F0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F7F1FF',
+        'surface-container': '#F1EBFF',
+        'surface-container-high': '#EBE5FE',
+        'surface-container-highest': '#E5DFF8',
+        'on-surface': '#1C192B',
+        'surface-variant': '#E5E0F2',
+        'on-surface-variant': '#484553',
+        'outline': '#787585',
+        'outline-variant': '#C9C4D5',
+        'inverse-surface': '#312E41',
+        'inverse-on-surface': '#F4EEFF',
+        'inverse-primary': '#C8BFFF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Raleway:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html, body {
+      min-height: 100%;
+    }
+    .celestial-bg {
+      background-color: #E5DFF8;
+      background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrCwKiQztlHoul2dX_Spxs83CcRnxNYaOhn-cQkUAtP1Rw_JjPVebgTosbcCL2rvp_OfMr_mKS6c8wAvZKjR5MzcO3CLAP-0mzFx4M3D8tKpScRUnBV8YJv5Ql0RZHvmhW2R5nuOYcCUuIXn-nfY3BVab6cDjrzM8KabDY6FQuPFJPE1sKu7bXleWD6pU5ceTuMWSKAr6TNXejDYIu7MS-CBc4byZoYoxXAnhFPKwo9q64JH7UNRSNh7QiNQ3NgxfM9zDUs');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    /* Reference 2 style luminous translucent frosted glass */
+    .glass-window {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(235, 229, 254, 0.24) 48%,
+        rgba(255, 222, 240, 0.30) 100%
+      );
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 34px 90px -18px rgba(91, 71, 194, 0.32),
+        inset 0 2px 0 rgba(255, 255, 255, 0.94),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        520px circle at var(--mx, 50%) var(--my, 35%),
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(131, 207, 255, 0.14) 35%,
+        rgba(255, 175, 215, 0.10) 60%,
+        transparent 80%
+      );
+      transition: opacity 200ms ease-out;
+    }
+    .glass-pill {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(228, 243, 255, 0.46) 100%
+      );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 10px 28px -10px rgba(91, 71, 194, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .glass-bubble {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(244, 238, 255, 0.56) 100%
+      );
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 20px 44px -14px rgba(91, 71, 194, 0.24),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+    }
+    .nova-stage {
+      perspective: 1100px;
+    }
+    .nova-3d-rig {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .nova-portrait-frame {
+      box-shadow:
+        0 30px 70px -14px rgba(91, 71, 194, 0.38),
+        0 0 0 2.5px rgba(255, 255, 255, 0.9),
+        0 0 42px rgba(131, 207, 255, 0.45);
+    }
+    .nova-halo {
+      background: radial-gradient(circle, rgba(131, 207, 255, 0.52) 0%, rgba(255, 175, 215, 0.38) 45%, rgba(200, 191, 255, 0) 72%);
+    }
+    .orbit-ring-sky {
+      border: 1.5px solid rgba(131, 207, 255, 0.85);
+      box-shadow: 0 0 18px rgba(131, 207, 255, 0.45), inset 0 0 12px rgba(131, 207, 255, 0.25);
+    }
+    .orbit-ring-pink {
+      border: 1.5px solid rgba(255, 175, 215, 0.85);
+      box-shadow: 0 0 18px rgba(255, 175, 215, 0.45), inset 0 0 12px rgba(255, 175, 215, 0.25);
+    }
+    @keyframes orbitSpinA {
+      from { transform: translateZ(12px) rotateX(68deg) rotateY(-18deg) rotateZ(0deg); }
+      to { transform: translateZ(12px) rotateX(68deg) rotateY(-18deg) rotateZ(360deg); }
+    }
+    @keyframes orbitSpinB {
+      from { transform: translateZ(18px) rotateX(72deg) rotateY(22deg) rotateZ(360deg); }
+      to { transform: translateZ(18px) rotateX(72deg) rotateY(22deg) rotateZ(0deg); }
+    }
+    .orbit-anim-a { animation: orbitSpinA 16s linear infinite; }
+    .orbit-anim-b { animation: orbitSpinB 22s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-safe-only, .orbit-anim-a, .orbit-anim-b { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body class="celestial-bg text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container p-gutter-md lg:p-gutter-xl min-h-[1024px] flex items-center justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Single Translucent Frosted Glass Window (Reference 2) -->
+  <div id="glass-window" class="glass-window w-full max-w-[1060px] rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg min-h-[820px]">
+    <!-- Cursor-reactive iridescent glass sheen -->
+    <div class="glass-sheen" aria-hidden="true"></div>
+
+    <!-- Minimal Top Bar -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-surface-bright/55">
+      <div class="flex items-center gap-gutter-md">
+        <div class="hidden sm:flex items-center gap-gutter-xs" aria-hidden="true">
+          <span class="w-3 h-3 rounded-full bg-pink-pastel border border-surface-bright/80"></span>
+          <span class="w-3 h-3 rounded-full bg-lavender-pastel border border-surface-bright/80"></span>
+          <span class="w-3 h-3 rounded-full bg-sky-pastel border border-surface-bright/80"></span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+          Hello, <span class="text-primary">Metadore</span>
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="memory-toggle-btn" type="button" class="glass-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface hover:opacity-90 transition-opacity duration-state-change ease-state-change" aria-label="Show memories">
+          <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">psychology</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm hidden sm:inline">Memories</span>
+        </button>
+        <button id="voice-toggle-pill" type="button" class="glass-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+          <span id="voice-pill-icon" class="material-symbols-outlined text-label-lg text-secondary" aria-hidden="true">graphic_eq</span>
+          <span id="voice-pill-label" data-design-text-token="label-sm" class="font-label text-label-sm">Voice ready</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center 3D SELENA Stage -->
+    <main id="hologram-stage" class="nova-stage relative z-10 flex-1 flex items-center justify-center cursor-grab active:cursor-grabbing select-none py-gutter-md">
+      <!-- Mouse-following stardust & ripple canvas -->
+      <canvas id="cursor-fx" width="960" height="540" class="absolute inset-0 w-full h-full pointer-events-none z-20" aria-hidden="true"></canvas>
+
+      <!-- Soft Atmospheric Glow Behind SELENA -->
+      <div id="nova-halo" class="nova-halo absolute w-[460px] h-[460px] rounded-full pointer-events-none transition-transform duration-150 ease-out" aria-hidden="true"></div>
+
+      <!-- 3D Tilt Rig -->
+      <div id="nova-3d-rig" class="nova-3d-rig relative flex items-center justify-center">
+        <!-- Tilted 3D Orbital Hologram Rings -->
+        <div id="orbit-a" class="orbit-ring-sky orbit-anim-a absolute w-[370px] h-[370px] rounded-full pointer-events-none" aria-hidden="true"></div>
+        <div id="orbit-b" class="orbit-ring-pink orbit-anim-b absolute w-[410px] h-[410px] rounded-full pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Parallax 4-Point Celestial Sparkles -->
+        <span id="spark-1" class="material-symbols-outlined text-headline-md text-sky-pastel absolute -left-16 top-12 pointer-events-none drop-shadow-sm" style="transform: translateZ(64px); font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">spark</span>
+        <span id="spark-2" class="material-symbols-outlined text-title-lg text-pink-pastel absolute -left-8 bottom-14 pointer-events-none drop-shadow-sm" style="transform: translateZ(48px); font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        <span id="spark-3" class="material-symbols-outlined text-title-lg text-lavender-pastel absolute -right-10 bottom-10 pointer-events-none drop-shadow-sm" style="transform: translateZ(56px); font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">spark</span>
+
+        <!-- SELENA 3D Portrait in Frosted Glass Medallion -->
+        <div class="nova-portrait-frame w-72 h-88 rounded-full overflow-hidden bg-lavender-mist/40" style="transform: translateZ(30px);">
+          <img id="nova-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCJIXdAY-Wpcdsgid6RYbc698HOFtvBAS3k8H7sWPvgv17aY8vU2oJXHOjQx0YHIQi3twIL89bdkjpR8VAiNVfxJXC0XFNbmE6YZHCKi6D9yCoZ1kRw30LFtwYs6ZeEDOOLkNYdjhjQUFfcZJ2h9b0LFAVxLaxbGzhz7xp4a6OpjiQo2d-fOygc4w_91ZwHhZ1kyAWwpYqJFuod1IRPVusQs31DRD_JhARGX3NO01mMPkX5K_kDCtKYVw" alt="SELENA 3D personal assistant" class="w-full h-full object-cover object-top pointer-events-none select-none" style="transform: scale(1.06);">
+        </div>
+
+        <!-- Floating Frosted Glass Speech Bubble -->
+        <div id="nova-bubble" class="glass-bubble hidden sm:flex absolute -right-40 top-6 max-w-[235px] p-gutter-md rounded-xl flex-col gap-gutter-xs" style="transform: translateZ(84px);">
+          <p id="nova-speech" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            Hi Metadore! I&#39;m <span class="text-primary font-semibold">SELENA</span>. What can I help you with today?
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <aside id="memory-panel" class="glass-bubble absolute right-gutter-lg top-24 z-30 hidden w-[320px] max-h-[420px] overflow-auto rounded-xl p-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface">Saved memories</h2>
+        <button id="memory-close-btn" type="button" class="material-symbols-outlined text-title-md text-on-surface-variant" aria-label="Close memories">close</button>
+      </div>
+      <form id="memory-form" class="flex gap-gutter-xs mb-gutter-sm">
+        <input id="memory-input" type="text" placeholder="Add a memory..." class="flex-1 rounded-full border border-outline-variant bg-surface-bright/60 px-gutter-md py-gutter-xs text-body-md">
+        <button type="submit" class="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-on-primary" aria-label="Add memory">
+          <span class="material-symbols-outlined" aria-hidden="true">add</span>
+        </button>
+      </form>
+      <p id="memory-stats" class="font-mono text-mono-sm text-on-surface-variant mb-gutter-sm"></p>
+      <div id="memory-list" class="flex flex-col gap-gutter-xs"></div>
+    </aside>
+
+    <!-- Single Clean Frosted Prompt Bar -->
+    <footer class="relative z-10 flex justify-center">
+      <form id="ask-form" class="glass-bubble w-full max-w-[640px] rounded-full p-gutter-xs flex items-center gap-gutter-xs">
+        <label class="flex-1 relative flex items-center">
+          <span class="sr-only">Ask SELENA</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-primary absolute left-gutter-md pointer-events-none">auto_awesome</span>
+          <input id="ask-input" type="text" placeholder="Ask SELENA anything, Metadore..." class="w-full pl-11 pr-gutter-md py-gutter-sm rounded-full bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:outline-none focus:ring-0">
+        </label>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mic-dock-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle microphone" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pink-mist/90 text-on-tertiary-container border border-surface-bright hover:bg-tertiary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95 transition-transform duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+        </button>
+      </form>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const glassWindow = document.getElementById('glass-window');
+      const rig = document.getElementById('nova-3d-rig');
+      const novaImg = document.getElementById('nova-img');
+      const novaHalo = document.getElementById('nova-halo');
+      const novaBubble = document.getElementById('nova-bubble');
+      const stage = document.getElementById('hologram-stage');
+      const fxCanvas = document.getElementById('cursor-fx');
+      const fxCtx = fxCanvas.getContext('2d');
+      const speechEl = document.getElementById('nova-speech');
+      const voicePill = document.getElementById('voice-toggle-pill');
+      const voicePillLabel = document.getElementById('voice-pill-label');
+      const voicePillIcon = document.getElementById('voice-pill-icon');
+      const micDockBtn = document.getElementById('mic-dock-btn');
+      const askForm = document.getElementById('ask-form');
+      const askInput = document.getElementById('ask-input');
+      const memoryToggleBtn = document.getElementById('memory-toggle-btn');
+      const memoryPanel = document.getElementById('memory-panel');
+      const memoryCloseBtn = document.getElementById('memory-close-btn');
+      const memoryForm = document.getElementById('memory-form');
+      const memoryInput = document.getElementById('memory-input');
+      const memoryList = document.getElementById('memory-list');
+      const memoryStats = document.getElementById('memory-stats');
+
+      let backendSocket = null;
+      let reconnectTimer = null;
+      function applyBackendState(payload) {
+        if (!payload) return;
+        if (payload.message) speechEl.textContent = payload.message;
+        if (payload.state) {
+          const labels = {
+            IDLE: 'Ready',
+            LISTENING: 'Listening...',
+            TRANSCRIBING: 'Transcribing...',
+            THINKING: 'Thinking...',
+            SPEAKING: 'Speaking...',
+            ERROR: 'Assistant error',
+            DISCONNECTED: 'Disconnected'
+          };
+          voicePillLabel.textContent = labels[payload.state] || payload.state;
+          voicePillIcon.textContent =
+            payload.state === 'LISTENING' ? 'mic' :
+            payload.state === 'THINKING' || payload.state === 'TRANSCRIBING' ? 'hourglass_top' :
+            payload.state === 'SPEAKING' ? 'graphic_eq' :
+            payload.state === 'ERROR' || payload.state === 'DISCONNECTED' ? 'cloud_off' : 'check_circle';
+        }
+      }
+
+      function connectBackend() {
+        const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        backendSocket = new WebSocket(protocol + '//' + location.host + '/ws');
+        backendSocket.onmessage = (event) => {
+          try {
+            applyBackendState(JSON.parse(event.data));
+          } catch (_) {}
+        };
+        backendSocket.onclose = () => {
+          applyBackendState({ state: 'DISCONNECTED', message: 'Backend disconnected. Reconnecting...' });
+          clearTimeout(reconnectTimer);
+          reconnectTimer = setTimeout(connectBackend, 2000);
+        };
+        backendSocket.onerror = () => backendSocket.close();
+      }
+
+      async function refreshStatus() {
+        try {
+          const response = await fetch('/api/status');
+          if (!response.ok) return;
+          const status = await response.json();
+          const espStatus = status.esp32 && status.esp32.connected ? 'ESP32 connected' : 'ESP32 disconnected';
+          const unoStatus = status.uno && status.uno.connected ? 'UNO connected' : 'UNO disconnected';
+          voicePill.title =
+            `${status.model || 'nova-phi3'} · ${espStatus} · ${unoStatus}`;
+          applyBackendState({
+            state: status.state,
+            message: status.message
+          });
+        } catch (_) {
+          applyBackendState({ state: 'DISCONNECTED', message: 'CYBERDECK backend unavailable.' });
+        }
+      }
+
+      async function refreshMemories() {
+        try {
+          const response = await fetch('/api/memory');
+          if (!response.ok) return;
+          const data = await response.json();
+          memoryStats.textContent = `${data.stats.total} memories`;
+          memoryList.replaceChildren();
+          data.memories.forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'glass-pill flex items-start justify-between gap-gutter-xs rounded-lg px-gutter-sm py-gutter-xs';
+            const text = document.createElement('span');
+            text.className = 'text-body-md';
+            text.textContent = `${item.category}: ${item.value}`;
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'material-symbols-outlined text-label-lg text-error shrink-0';
+            remove.textContent = 'delete';
+            remove.addEventListener('click', async () => {
+              await fetch('/api/memory', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target: item.key })
+              });
+              refreshMemories();
+            });
+            row.append(text, remove);
+            memoryList.append(row);
+          });
+        } catch (_) {}
+      }
+
+      memoryToggleBtn.addEventListener('click', () => {
+        memoryPanel.classList.toggle('hidden');
+        if (!memoryPanel.classList.contains('hidden')) refreshMemories();
+      });
+      memoryCloseBtn.addEventListener('click', () => memoryPanel.classList.add('hidden'));
+      memoryForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const text = memoryInput.value.trim();
+        if (!text) return;
+        await fetch('/api/memory', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        memoryInput.value = '';
+        refreshMemories();
+      });
+
+      let targetRotY = 0;
+      let targetRotX = 0;
+      let rotY = 0;
+      let rotX = 0;
+      let targetShiftX = 0;
+      let targetShiftY = 0;
+      let shiftX = 0;
+      let shiftY = 0;
+      let zoomScale = 1;
+      let targetZoom = 1;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragMoved = false;
+      let pulseEnergy = 0;
+      let voiceActive = false;
+      let clickIndex = 0;
+
+      const clickReplies = [
+        "Ready whenever you are, Metadore!",
+        "Give the hologram a little spin by dragging it.",
+        "Voice is ready whenever you'd like to talk.",
+        "I'm SELENA. Ask away, and I'll keep things concise."
+      ];
+
+      // Stardust trail & click burst particles
+      const trail = [];
+      const ripples = [];
+      const colors = ['#83CFFF', '#FFAFD7', '#C8BFFF', '#FFFFFF'];
+
+      function spawnStardust(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.4 + Math.random() * 1.8;
+          trail.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.3,
+            life: 1,
+            size: 1.8 + Math.random() * 2.8,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+        if (trail.length > 90) trail.splice(0, trail.length - 90);
+      }
+
+      function animate3D() {
+        rotX += (targetRotX - rotX) * 0.14;
+        rotY += (targetRotY - rotY) * 0.14;
+        shiftX += (targetShiftX - shiftX) * 0.14;
+        shiftY += (targetShiftY - shiftY) * 0.14;
+        zoomScale += (targetZoom - zoomScale) * 0.14;
+        pulseEnergy *= 0.9;
+
+        const scale = zoomScale + pulseEnergy * 0.08;
+        rig.style.transform = `translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        novaImg.style.transform = `scale(1.08) translate(${(-shiftX * 0.35).toFixed(1)}px, ${(-shiftY * 0.35).toFixed(1)}px)`;
+        novaHalo.style.transform = `translate(${(shiftX * 0.6).toFixed(1)}px, ${(shiftY * 0.6).toFixed(1)}px) scale(${(1 + pulseEnergy * 0.16).toFixed(3)})`;
+        novaBubble.style.transform = `translateZ(84px) translate(${(shiftX * 0.25).toFixed(1)}px, ${(shiftY * 0.25).toFixed(1)}px)`;
+
+        // Render stardust & ripples
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const p = trail[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 0.025;
+          if (p.life <= 0) {
+            trail.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = p.life * 0.85;
+          fxCtx.fillStyle = p.color;
+          fxCtx.shadowColor = p.color;
+          fxCtx.shadowBlur = 8;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.radius += 5.5;
+          r.life -= 0.032;
+          if (r.life <= 0) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = r.life * 0.8;
+          fxCtx.strokeStyle = r.color;
+          fxCtx.lineWidth = 2.5;
+          fxCtx.beginPath();
+          fxCtx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          fxCtx.stroke();
+          fxCtx.restore();
+        }
+
+        requestAnimationFrame(animate3D);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        const winRect = glassWindow.getBoundingClientRect();
+        const mx = ((e.clientX - winRect.left) / winRect.width) * 100;
+        const my = ((e.clientY - winRect.top) / winRect.height) * 100;
+        glassWindow.style.setProperty('--mx', mx.toFixed(1) + '%');
+        glassWindow.style.setProperty('--my', my.toFixed(1) + '%');
+
+        const rect = stage.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        // Spawn cursor stardust when pointer is inside stage
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          const cx = ((e.clientX - rect.left) / rect.width) * fxCanvas.width;
+          const cy = ((e.clientY - rect.top) / rect.height) * fxCanvas.height;
+          spawnStardust(cx, cy, 2);
+        }
+
+        if (isDragging) {
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+          targetRotY = Math.max(-34, Math.min(34, targetRotY + dx * 0.3));
+          targetRotX = Math.max(-26, Math.min(26, targetRotX - dy * 0.25));
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+        } else {
+          const nx = Math.max(-1, Math.min(1, (e.clientX - centerX) / 380));
+          const ny = Math.max(-1, Math.min(1, (e.clientY - centerY) / 320));
+          targetRotY = nx * 24;
+          targetRotX = -ny * 18;
+          targetShiftX = nx * 16;
+          targetShiftY = ny * 12;
+        }
+      });
+
+      stage.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (isDragging && !dragMoved) {
+          pulseEnergy = 1;
+          const rect = stage.getBoundingClientRect();
+          const cx = ((e.clientX - rect.left) / rect.width) * fxCanvas.width;
+          const cy = ((e.clientY - rect.top) / rect.height) * fxCanvas.height;
+          spawnStardust(cx, cy, 18);
+          ripples.push({ x: cx, y: cy, radius: 14, life: 1, color: '#83CFFF' });
+          ripples.push({ x: cx, y: cy, radius: 4, life: 1, color: '#FFAFD7' });
+          speechEl.textContent = clickReplies[clickIndex % clickReplies.length];
+          clickIndex++;
+        }
+        isDragging = false;
+      });
+
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetZoom = Math.max(0.88, Math.min(1.18, targetZoom - e.deltaY * 0.0008));
+      }, { passive: false });
+
+      async function toggleVoice() {
+        pulseEnergy = 1;
+        try {
+          const response = await fetch('/api/voice/listen', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: '{}'
+          });
+          const result = await response.json();
+          if (!result.ok) {
+            speechEl.textContent = result.error || 'Voice input unavailable.';
+          }
+        } catch (_) {
+          speechEl.textContent = 'Could not reach the CYBERDECK backend.';
+        }
+      }
+
+      voicePill.addEventListener('click', toggleVoice);
+      micDockBtn.addEventListener('click', toggleVoice);
+
+      askForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const val = askInput.value.trim();
+        if (!val) return;
+        pulseEnergy = 1;
+        speechEl.textContent = "On it, Metadore — working on \"" + val + "\" now.";
+        askInput.value = '';
+        try {
+          const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: val })
+          });
+          const result = await response.json();
+          if (result.ok) {
+            speechEl.textContent = result.answer;
+          } else {
+            speechEl.textContent = result.error || "I couldn't answer that. Please try again.";
+          }
+        } catch (_) {
+          speechEl.textContent = 'Could not reach the CYBERDECK backend.';
+        }
+      });
+
+      connectBackend();
+      refreshStatus();
+      setInterval(refreshStatus, 5000);
+      setInterval(refreshMemories, 10000);
+      animate3D();
+    })();
+  </script>
+
+
+</body></html>

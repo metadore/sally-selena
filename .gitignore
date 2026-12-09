@@ -1,0 +1,68 @@
+# PlatformIO
+.pio/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+env.*/
+**/.venv/
+
+# Downloaded AI and speech models
+python/vosk-model*/
+models/
+*.onnx
+
+# Runtime data
+logs/
+*.log
+memory.json
+memory_backup.json
+python/memory.json
+python/memory*.json
+memory_export*.json
+**/memory*.json
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+
+# IDE and operating system
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.pre_*
+*.pre_migration.*
+*.pre_memory_upgrade.*
+**/*.bak
+**/*.tmp
+**/*.pre_*
+**/.memory.*.tmp
+
+# Archived, duplicate, experimental, and placeholder files
+/docs/uno_main_nova_backup.cpp
+/python/serial_bridge.py.pre_memory_upgrade.bak
+/include/README
+/lib/README
+/test/README
+/assets/cyberdeck animation/
+/assets/horror animation/
+/assets/selena_animations/
+/assets/squidgame_ref/
+/assets/squid game assets/download (10).jpg
