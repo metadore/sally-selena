@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" width="520" height="390">
+<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>
+<rect width="520" height="390" rx="26" fill="#FDF4FF"/>
+<rect x="14" y="14" width="492" height="362" rx="18" fill="url(#pg)"/>
+<rect x="24" y="24" width="472" height="342" rx="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" opacity=".9"/>
+<rect x="226.0" y="153.0" width="68" height="46" rx="10" fill="#fff" opacity=".9"/><circle cx="260.0" cy="176.0" r="13" fill="#A78BFA"/><circle cx="260.0" cy="176.0" r="6" fill="#fff"/><rect x="246.0" y="145.0" width="28" height="10" rx="4" fill="#fff" opacity=".9"/>
+<text x="260.0" y="263.0" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="28" font-weight="700" fill="#fff">Hardware photo 3</text>
+<text x="260.0" y="295.0" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', Verdana, sans-serif" font-size="16" fill="#4C1D95">UNO R4, sensors and matrix</text>
+<path d="M60 51 Q60 60 69 60 Q60 60 60 69 Q60 60 51 60 Q60 60 60 51Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="0s" repeatCount="indefinite"/></path><path d="M460 321 Q460 330 469 330 Q460 330 460 339 Q460 330 451 330 Q460 330 460 321Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="1s" repeatCount="indefinite"/></path><path d="M450 58 Q450 64 456 64 Q450 64 450 70 Q450 64 444 64 Q450 64 450 58Z" fill="#F5D0FE"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="0.5s" repeatCount="indefinite"/></path>
+</svg>

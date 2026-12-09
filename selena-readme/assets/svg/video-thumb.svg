@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>
+<rect width="960" height="540" rx="26" fill="#FDF4FF"/>
+<rect x="14" y="14" width="932" height="512" rx="18" fill="url(#pg)"/>
+<rect x="24" y="24" width="912" height="492" rx="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" opacity=".9"/>
+<circle cx="480.0" cy="250.0" r="46" fill="#fff" opacity=".92"/><polygon points="466.0,226.0 466.0,274.0 506.0,250.0" fill="#7C3AED"/>
+<text x="480.0" y="338.0" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="28" font-weight="700" fill="#fff">Watch the demo</text>
+<text x="480.0" y="370.0" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', Verdana, sans-serif" font-size="16" fill="#4C1D95">paste your video link in the README</text>
+<path d="M60 51 Q60 60 69 60 Q60 60 60 69 Q60 60 51 60 Q60 60 60 51Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="0s" repeatCount="indefinite"/></path><path d="M900 471 Q900 480 909 480 Q900 480 900 489 Q900 480 891 480 Q900 480 900 471Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="1s" repeatCount="indefinite"/></path><path d="M890 58 Q890 64 896 64 Q890 64 890 70 Q890 64 884 64 Q890 64 890 58Z" fill="#F5D0FE"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="0.5s" repeatCount="indefinite"/></path>
+</svg>

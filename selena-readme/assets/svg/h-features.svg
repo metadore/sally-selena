@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 64" width="226" height="64">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+<rect x="2" y="2" width="222" height="60" rx="30" fill="url(#g)"/>
+<rect x="2" y="2" width="222" height="30" rx="15" fill="#fff" opacity=".14"/>
+<circle cx="34" cy="32" r="19" fill="#fff" fill-opacity=".22"/>
+<polygon points="34.0,21.0 36.9,28.0 44.5,28.6 38.8,33.5 40.5,40.9 34.0,37.0 27.5,40.9 29.2,33.5 23.5,28.6 31.1,28.0" fill="#fff"/>
+<text x="64" y="41" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="26" font-weight="700" fill="#fff" letter-spacing="1">Features</text>
+</svg>
