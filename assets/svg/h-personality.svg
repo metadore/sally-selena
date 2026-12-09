@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 64" width="277" height="64">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+<rect x="2" y="2" width="273" height="60" rx="30" fill="url(#g)"/>
+<rect x="2" y="2" width="273" height="30" rx="15" fill="#fff" opacity=".14"/>
+<circle cx="34" cy="32" r="19" fill="#fff" fill-opacity=".22"/>
+<path d="M34 44 C 18 33, 22 22, 30 22 C 33 22, 34 25, 34 25 C 34 25, 35 22, 38 22 C 46 22, 50 33, 34 44Z" fill="#fff"/>
+<text x="64" y="41" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="26" font-weight="700" fill="#fff" letter-spacing="1">Personality</text>
+</svg>
